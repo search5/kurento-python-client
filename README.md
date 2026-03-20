@@ -1,6 +1,8 @@
-# kurento-client-python
+# kurento-python-client
 
 Python client library for [Kurento Media Server](https://kurento.openvidu.io/) 7.x.
+
+Auto-generated from `.kmd.json` specs using XSLT 3.0 + Python preprocessing.
 
 ## Installation
 
@@ -8,7 +10,7 @@ Python client library for [Kurento Media Server](https://kurento.openvidu.io/) 7
 pip install .
 ```
 
-## Usage
+## Quick Start
 
 ```python
 import asyncio
@@ -21,6 +23,7 @@ async def main():
         pipeline = await MediaPipeline.create(client)
         endpoint = await WebRtcEndpoint.create(client, media_pipeline=pipeline)
         offer = await endpoint.generate_offer()
+        print(f"SDP Offer: {offer[:50]}...")
         await pipeline.release()
 
 asyncio.run(main())
@@ -30,9 +33,9 @@ asyncio.run(main())
 
 ```bash
 pip install saxonche
-python tools/generate.py          # all modules
-python tools/generate.py core     # core only
-python tools/generate.py --lang=ko  # Korean docs
+python tools/generate.py              # all modules
+python tools/generate.py core         # core only
+python tools/generate.py --lang=ko    # Korean docs
 ```
 
 ## Testing
@@ -47,4 +50,22 @@ pytest tests/
 ```bash
 pip install sphinx sphinx-rtd-theme sphinx-intl
 cd docs && make html
+# English: docs/_build/en/index.html
+# Korean:  docs/_build/ko/index.html
 ```
+
+## Examples
+
+```bash
+python docs/examples/basic.py
+python docs/examples/loopback.py
+python docs/examples/recording.py
+python docs/examples/player.py
+python docs/examples/filter.py
+python docs/examples/events.py
+python docs/examples/one_to_one.py
+```
+
+## License
+
+BSD 3-Clause License. See [LICENSE](LICENSE).
