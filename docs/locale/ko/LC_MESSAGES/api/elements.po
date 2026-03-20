@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+msgid "Elements Module"
+msgstr "Elements 모듈"
+
+msgid "The elements module provides concrete media elements for Kurento."
+msgstr "elements 모듈은 Kurento의 구체적인 미디어 요소들을 제공합니다."

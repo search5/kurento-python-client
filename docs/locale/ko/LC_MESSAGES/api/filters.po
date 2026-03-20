@@ -1,0 +1,11 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+msgid "Filters Module"
+msgstr "Filters 모듈"
+
+msgid "The filters module provides media processing filters."
+msgstr "filters 모듈은 미디어 처리 필터를 제공합니다."

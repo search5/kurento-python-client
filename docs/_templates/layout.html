@@ -1,0 +1,16 @@
+{% extends "!layout.html" %}
+
+{% block sidebartitle %}
+{{ super() }}
+<div style="margin-top: 10px; padding: 8px; background: #f0f0f0; border-radius: 4px; font-size: 0.85em;">
+  <strong>Language:</strong>
+  {% for lang_code, lang_url in languages %}
+    {% if lang_code == language %}
+      <strong>{{ lang_code|upper }}</strong>
+    {% else %}
+      <a href="{{ lang_url }}{{ pagename }}.html">{{ lang_code|upper }}</a>
+    {% endif %}
+    {% if not loop.last %} | {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

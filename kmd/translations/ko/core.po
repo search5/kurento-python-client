@@ -1,0 +1,2228 @@
+# Korean translations for kurento core module.
+# Extracted from core.kmd.json
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. core.MediaObject
+msgid ""
+"Base interface used to manage capabilities common to all Kurento elements.\n"
+"<h2>Properties</h2>\n"
+"<ul>\n"
+"  <li>\n"
+"    <b>id</b>: unique identifier assigned to this <code>MediaObject</code> at\n"
+"    instantiation time. :rom:cls:`MediaPipeline` IDs are generated with a GUID\n"
+"    followed by suffix <code>_kurento.MediaPipeline</code>.\n"
+"    :rom:cls:`MediaElement` IDs are also a GUID with suffix\n"
+"    <code>_kurento.{ElementType}</code> and prefixed by parent's ID.\n"
+"    <blockquote>\n"
+"      <dl>\n"
+"        <dt><i>MediaPipeline ID example</i></dt>\n"
+"        <dd>\n"
+"          <code>\n"
+"            907cac3a-809a-4bbe-a93e-ae7e944c5cae_kurento.MediaPipeline\n"
+"          </code>\n"
+"        </dd>\n"
+"        <dt><i>MediaElement ID example</i></dt>\n"
+"        <dd>\n"
+"          <code>\n"
+"            907cac3a-809a-4bbe-a93e-ae7e944c5cae_kurento.MediaPipeline/403da25a-805b-4cf1-8c55-f190588e6c9b_kurento.WebRtcEndpoint\n"
+"          </code>\n"
+"        </dd>\n"
+"      </dl>\n"
+"    </blockquote>\n"
+"  </li>\n"
+"  <li>\n"
+"    <b>name</b>: free text intended to provide a friendly name for this\n"
+"    <code>MediaObject</code>. Its default value is the same as the ID.\n"
+"  </li>\n"
+"  <li>\n"
+"    <b>tags</b>: key-value pairs intended for applications to associate metadata\n"
+"    to this <code>MediaObject</code> instance.\n"
+"  </li>\n"
+"</ul>\n"
+"<br />\n"
+"<br />\n"
+"<h2>Events</h2>\n"
+"<ul>\n"
+"  <li>\n"
+"    <strong>:rom:evt:`Error`</strong>: reports asynchronous error events. It is recommended to\n"
+"    always subscribe a listener to this event, as regular error from the\n"
+"    pipeline will be notified through it, instead of through an exception when\n"
+"    invoking a method.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.MediaObject.mediaPipeline
+msgid ":rom:cls:`MediaPipeline` to which this <code>MediaObject</code> belongs. It returns itself when invoked for a pipeline object."
+msgstr ""
+
+#. core.MediaObject.parent
+msgid ""
+"Parent of this <code>MediaObject</code>.\n"
+"<p>\n"
+"  The parent of a :rom:cls:`Hub` or a :rom:cls:`MediaElement` is its\n"
+"  :rom:cls:`MediaPipeline`. A :rom:cls:`MediaPipeline` has no parent, so this\n"
+"  property will be null.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaObject.id
+msgid ""
+"Unique identifier of this <code>MediaObject</code>.\n"
+"<p>\n"
+"  It's a synthetic identifier composed by a GUID and\n"
+"  <code>MediaObject</code> type. The ID is prefixed with the parent ID when the\n"
+"  object has parent: <i>ID_parent/ID_media-object</i>.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaObject.children
+msgid "Children of this <code>MediaObject</code>."
+msgstr ""
+
+#. core.MediaObject.name
+msgid ""
+"This <code>MediaObject</code>'s name.\n"
+"<p>\n"
+"  This is just sugar to simplify developers' life debugging, it is not used\n"
+"  internally for indexing nor identifying the objects. By default, it's the\n"
+"  object's ID.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaObject.sendTagsInEvents
+msgid "Flag activating or deactivating sending the element's tags in fired events."
+msgstr ""
+
+#. core.MediaObject.creationTime
+msgid "<code>MediaObject</code> creation time in seconds since Epoch."
+msgstr ""
+
+#. core.MediaObject.addTag
+msgid ""
+"Adds a new tag to this <code>MediaObject</code>.\n"
+"If the tag is already present, it changes the value."
+
+msgstr ""
+
+#. core.MediaObject.addTag.key
+msgid "Tag name."
+msgstr ""
+
+#. core.MediaObject.addTag.value
+msgid "Value associated to this tag."
+msgstr ""
+
+#. core.MediaObject.removeTag
+msgid ""
+"Removes an existing tag.\n"
+"Exists silently with no error if tag is not defined."
+
+msgstr ""
+
+#. core.MediaObject.removeTag.key
+msgid "Tag name to be removed"
+msgstr ""
+
+#. core.MediaObject.getTag
+msgid "Returns the value of given tag, or MEDIA_OBJECT_TAG_KEY_NOT_FOUND if tag is not defined."
+msgstr ""
+
+#. core.MediaObject.getTag.key
+msgid "Tag key."
+msgstr ""
+
+#. core.MediaObject.getTag
+msgid "The value associated to the given key."
+msgstr ""
+
+#. core.MediaObject.getTags
+msgid "Returns all tags attached to this <code>MediaObject</code>."
+msgstr ""
+
+#. core.MediaObject.getTags
+msgid "An array containing all key-value pairs associated with this <code>MediaObject</code>."
+msgstr ""
+
+#. core.ServerManager
+msgid "This is a standalone object for managing the MediaServer"
+msgstr ""
+
+#. core.ServerManager.info
+msgid "Server information, version, modules, factories, etc"
+msgstr ""
+
+#. core.ServerManager.pipelines
+msgid "All the pipelines available in the server"
+msgstr ""
+
+#. core.ServerManager.sessions
+msgid "All active sessions in the server"
+msgstr ""
+
+#. core.ServerManager.metadata
+msgid "Metadata stored in the server"
+msgstr ""
+
+#. core.ServerManager.getKmd
+msgid "Returns the kmd associated to a module"
+msgstr ""
+
+#. core.ServerManager.getKmd.moduleName
+msgid "Name of the module to get its kmd file"
+msgstr ""
+
+#. core.ServerManager.getKmd
+msgid "The kmd file."
+msgstr ""
+
+#. core.ServerManager.getCpuCount
+msgid ""
+"Number of CPU cores that the media server can use.\n"
+"<p>\n"
+"  Linux processes can be configured to use only a subset of the cores that are\n"
+"  available in the system, via the process affinity settings\n"
+"  (<strong>sched_setaffinity(2)</strong>). With this method it is possible to\n"
+"  know the number of cores that the media server can use in the machine where it\n"
+"  is running.\n"
+"</p>\n"
+"<p>\n"
+"  For example, it's possible to limit the core affinity inside a Docker\n"
+"  container by running with a command such as\n"
+"  <em>docker run --cpuset-cpus='0,1'</em>.\n"
+"</p>\n"
+"<p>\n"
+"  Note that the return value represents the number of\n"
+"  <em>logical</em> processing units available, i.e. CPU cores including\n"
+"  Hyper-Threading.\n"
+"</p>"
+
+msgstr ""
+
+#. core.ServerManager.getCpuCount
+msgid "Number of CPU cores available for the media server."
+msgstr ""
+
+#. core.ServerManager.getUsedCpu
+msgid ""
+"Average CPU usage of the server.\n"
+"<p>\n"
+"  This method measures the average CPU usage of the media server during the\n"
+"  requested interval. Normally you will want to choose an interval between 1000\n"
+"  and 10000 ms.\n"
+"</p>\n"
+"<p>\n"
+"  The returned value represents the global system CPU usage of the media server,\n"
+"  as an average across all processing units (CPU cores).\n"
+"</p>"
+
+msgstr ""
+
+#. core.ServerManager.getUsedCpu.interval
+msgid "Time to measure the average CPU usage, in milliseconds."
+msgstr ""
+
+#. core.ServerManager.getUsedCpu
+msgid "CPU usage %."
+msgstr ""
+
+#. core.ServerManager.getUsedMemory
+msgid "Returns the amount of memory that the server is using, in KiB"
+msgstr ""
+
+#. core.ServerManager.getUsedMemory
+msgid "Used memory, in KiB."
+msgstr ""
+
+#. core.SessionEndpoint
+msgid "All networked Endpoints that require to manage connection sessions with remote peers implement this interface."
+msgstr ""
+
+#. core.Hub
+msgid ""
+"A Hub is a routing :rom:cls:`MediaObject`.\n"
+"It connects several :rom:cls:`endpoints <Endpoint>` together"
+
+msgstr ""
+
+#. core.Hub.getGstreamerDot
+msgid "Returns a string in dot (graphviz) format that represents the gstreamer elements inside the pipeline"
+msgstr ""
+
+#. core.Hub.getGstreamerDot.details
+msgid "Details of graph"
+msgstr ""
+
+#. core.Hub.getGstreamerDot
+msgid "The dot graph."
+msgstr ""
+
+#. core.Hub.dumpGstreamerDot
+msgid ""
+"If GST_DEBUG_DUMP_DOT_DIR  environment variable is defined dumps in that directoy a file with the GStreamer dot of the Hub.\n"
+"          <p>The element can be queried for certain type of data:</p>\n"
+"<ul>\n"
+"  <li>SHOW_ALL: default value</li>\n"
+"  <li>SHOW_CAPS_DETAILS</li>\n"
+"  <li>SHOW_FULL_PARAMS</li>\n"
+"  <li>SHOW_MEDIA_TYPE</li>\n"
+"  <li>SHOW_NON_DEFAULT_PARAMS</li>\n"
+"  <li>SHOW_STATES</li>\n"
+"  <li>SHOW_VERBOSE</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.Hub.dumpGstreamerDot.details
+msgid "Details of graph"
+msgstr ""
+
+#. core.Filter
+msgid ""
+"Base interface for all filters.\n"
+"<p>\n"
+"  This is a certain type of :rom:cls:`MediaElement`, that processes media\n"
+"  injected through its sinks, and delivers the outcome through its sources.\n"
+"</p>"
+
+msgstr ""
+
+#. core.Endpoint
+msgid ""
+"Base interface for all end points.\n"
+"<p>\n"
+"  An Endpoint is a :rom:cls:`MediaElement` that allows Kurento to exchange\n"
+"  media contents with external systems, supporting different transport protocols\n"
+"  and mechanisms, such as RTP, WebRTC, HTTP(s), ``file://`` URLs, etc.\n"
+"</p>\n"
+"<p>\n"
+"  An ``Endpoint`` may contain both sources and sinks for different media types,\n"
+"  to provide bidirectional communication.\n"
+"</p>"
+
+msgstr ""
+
+#. core.HubPort
+msgid "This :rom:cls:`MediaElement` specifies a connection with a :rom:cls:`Hub`"
+msgstr ""
+
+#. core.HubPort
+msgid "Creates a :rom:cls:`HubPort` for the given :rom:cls:`Hub`"
+msgstr ""
+
+#. core.HubPort.hub
+msgid ":rom:cls:`Hub` to which this port belongs"
+msgstr ""
+
+#. core.PassThrough
+msgid "This :rom:cls:`MediaElement` that just passes media through"
+msgstr ""
+
+#. core.PassThrough
+msgid "Builder for the :rom:cls:`PassThrough`"
+msgstr ""
+
+#. core.PassThrough.mediaPipeline
+msgid "the :rom:cls:`MediaPipeline` to which the element belongs"
+msgstr ""
+
+#. core.UriEndpoint
+msgid ""
+"Interface for endpoints the require a URI to work.\n"
+"An example of this, would be a :rom:cls:`PlayerEndpoint` whose URI property could be used to locate a file to stream."
+
+msgstr ""
+
+#. core.UriEndpoint.uri
+msgid "The uri for this endpoint."
+msgstr ""
+
+#. core.UriEndpoint.state
+msgid "State of the endpoint"
+msgstr "엔드포인트의 상태"
+
+#. core.UriEndpoint.pause
+msgid "Pauses the feed"
+msgstr ""
+
+#. core.UriEndpoint.stop
+msgid "Stops the feed"
+msgstr ""
+
+#. core.MediaPipeline
+msgid ""
+"A pipeline is a container for a collection of :rom:cls:`MediaElements<MediaElement>`.\n"
+"It offers the methods needed to control the creation and connection of elements inside a certain pipeline."
+
+msgstr ""
+
+#. core.MediaPipeline
+msgid "Create a :rom:cls:`MediaPipeline`"
+msgstr ""
+
+#. core.MediaPipeline.latencyStats
+msgid "If statistics about pipeline latency are enabled for all mediaElements"
+msgstr ""
+
+#. core.MediaPipeline.getGstreamerDot
+msgid "Returns a string in dot (graphviz) format that represents the gstreamer elements inside the pipeline"
+msgstr ""
+
+#. core.MediaPipeline.getGstreamerDot.details
+msgid "Details of graph"
+msgstr ""
+
+#. core.MediaPipeline.getGstreamerDot
+msgid "The dot graph."
+msgstr ""
+
+#. core.MediaPipeline.dumpGstreamerDot
+msgid "If GST_DEBUG_DUMP_DOT_DIR  environment variable is defined dumps in that directoy a file with the GStreamer dot of the pipeline"
+msgstr ""
+
+#. core.MediaPipeline.dumpGstreamerDot.details
+msgid "Details of graph"
+msgstr ""
+
+#. core.SdpEndpoint
+msgid ""
+"Interface implemented by Endpoints that require an SDP Offer/Answer negotiation in order to configure a media session.\n"
+"<p>Functionality provided by this API:</p>\n"
+"<ul>\n"
+"  <li>Generate SDP offers.</li>\n"
+"  <li>Process SDP offers.</li>\n"
+"  <li>Configure SDP related params.</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.SdpEndpoint.maxAudioRecvBandwidth
+msgid ""
+"Maximum inbound bitrate requested by this endpoint. Signaled to compatible\n"
+"WebRTC and RTP senders as part of Kurento's REMB bandwidth estimations, and also\n"
+"as an SDP bitrate attribute (<code>b=AS:{value}</code>, see\n"
+"<a href='https://datatracker.ietf.org/doc/html/rfc8866#section-5.8'\n"
+"  >RFC 8866 Section 5.8. Bandwidth Information</a\n"
+">) in <i>sendrecv</i> and <i>recvonly</i> SDP Offers.\n"
+"<ul>\n"
+"  <li>Unit: kbps (kilobits per second).</li>\n"
+"  <li>Default: 0 (unlimited).</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.SdpEndpoint.maxVideoRecvBandwidth
+msgid ""
+"Maximum inbound bitrate requested by this endpoint. Signaled to compatible\n"
+"WebRTC and RTP senders as part of Kurento's REMB bandwidth estimations, and also\n"
+"as an SDP bitrate attribute (<code>b=AS:{value}</code>, see\n"
+"<a href='https://datatracker.ietf.org/doc/html/rfc8866#section-5.8'\n"
+"  >RFC 8866 Section 5.8. Bandwidth Information</a\n"
+">) in <i>sendrecv</i> and <i>recvonly</i> SDP Offers.\n"
+"<ul>\n"
+"  <li>Unit: kbps (kilobits per second).</li>\n"
+"  <li>Default: 0 (unlimited).</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.SdpEndpoint.generateOffer
+msgid ""
+"Generates an SDP offer with media capabilities of the Endpoint.\n"
+"Throws:\n"
+"<ul>\n"
+"  <li>\n"
+"    SDP_END_POINT_ALREADY_NEGOTIATED If the endpoint is already negotiated.\n"
+"  </li>\n"
+"  <li>\n"
+"    SDP_END_POINT_GENERATE_OFFER_ERROR if the generated offer is empty. This is\n"
+"    most likely due to an internal error.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.SdpEndpoint.generateOffer.options
+msgid "An <code>OfferOptions</code> providing options requested for the offer."
+msgstr ""
+
+#. core.SdpEndpoint.generateOffer
+msgid "The SDP offer."
+msgstr ""
+
+#. core.SdpEndpoint.processOffer
+msgid ""
+"Processes SDP offer of the remote peer, and generates an SDP answer based on the endpoint's capabilities.\n"
+"<p>\n"
+"  If no matching capabilities are found, the SDP will contain no codecs.\n"
+"</p>\n"
+"Throws:\n"
+"<ul>\n"
+"  <li>\n"
+"    SDP_PARSE_ERROR If the offer is empty or has errors.\n"
+"  </li>\n"
+"  <li>\n"
+"    SDP_END_POINT_ALREADY_NEGOTIATED If the endpoint is already negotiated.\n"
+"  </li>\n"
+"  <li>\n"
+"    SDP_END_POINT_PROCESS_OFFER_ERROR if the generated offer is empty. This is\n"
+"    most likely due to an internal error.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.SdpEndpoint.processOffer.offer
+msgid "SessionSpec offer from the remote User Agent"
+msgstr ""
+
+#. core.SdpEndpoint.processOffer
+msgid "The chosen configuration from the ones stated in the SDP offer."
+msgstr ""
+
+#. core.SdpEndpoint.processAnswer
+msgid ""
+"Generates an SDP offer with media capabilities of the Endpoint.\n"
+"Throws:\n"
+"<ul>\n"
+"  <li>\n"
+"    SDP_PARSE_ERROR If the offer is empty or has errors.\n"
+"  </li>\n"
+"  <li>\n"
+"    SDP_END_POINT_ALREADY_NEGOTIATED If the endpoint is already negotiated.\n"
+"  </li>\n"
+"  <li>\n"
+"    SDP_END_POINT_PROCESS_ANSWER_ERROR if the result of processing the answer is\n"
+"    an empty string. This is most likely due to an internal error.\n"
+"  </li>\n"
+"  <li>\n"
+"    SDP_END_POINT_NOT_OFFER_GENERATED If the method is invoked before the\n"
+"    generateOffer method.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.SdpEndpoint.processAnswer.answer
+msgid "SessionSpec answer from the remote User Agent"
+msgstr ""
+
+#. core.SdpEndpoint.processAnswer
+msgid "Updated SDP offer, based on the answer received."
+msgstr ""
+
+#. core.SdpEndpoint.getLocalSessionDescriptor
+msgid ""
+"Returns the local SDP.\n"
+"<ul>\n"
+"  <li>\n"
+"    No offer has been generated: returns null.\n"
+"  </li>\n"
+"  <li>\n"
+"    Offer has been generated: returns the SDP offer.\n"
+"  </li>\n"
+"  <li>\n"
+"    Offer has been generated and answer processed: returns the agreed SDP.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.SdpEndpoint.getLocalSessionDescriptor
+msgid "The last agreed SessionSpec."
+msgstr ""
+
+#. core.SdpEndpoint.getRemoteSessionDescriptor
+msgid ""
+"This method returns the remote SDP.\n"
+"If the negotiation process is not complete, it will return NULL."
+
+msgstr ""
+
+#. core.SdpEndpoint.getRemoteSessionDescriptor
+msgid "The last agreed User Agent session description."
+msgstr ""
+
+#. core.BaseRtpEndpoint
+msgid ""
+"Base class for the implementation of RTP-based communication endpoints.\n"
+"<p>\n"
+"  All endpoints that rely on the RTP protocol, like the\n"
+"  :rom:cls:`RtpEndpoint` or the :rom:cls:`WebRtcEndpoint`, inherit\n"
+"  from this class. This endpoint provides information about the Connection state\n"
+"  and the Media state, which can be consulted at any time through the\n"
+"  :rom:attr:`getMediaState` and the :rom:attr:`getConnectionState` methods. It\n"
+"  is also possible subscribe to events fired when these properties change:\n"
+"</p>\n"
+"<ul>\n"
+"  <li>\n"
+"    <strong>:rom:evt:`ConnectionStateChanged`</strong>: This event is raised\n"
+"    when the connection between two peers changes. It can have two values:\n"
+"    <ul>\n"
+"      <li>CONNECTED</li>\n"
+"      <li>DISCONNECTED</li>\n"
+"    </ul>\n"
+"  </li>\n"
+"  <li>\n"
+"    <strong>:rom:evt:`MediaStateChanged`</strong>: This event provides\n"
+"    information about the state of the underlying RTP session. Possible values\n"
+"    are:\n"
+"    <ul>\n"
+"      <li>CONNECTED: There is an RTCP packet flow between peers.</li>\n"
+"      <li>\n"
+"        DISCONNECTED: Either no RTCP packets have been received yet, or the\n"
+"        remote peer has ended the RTP session with a <code>BYE</code> message,\n"
+"        or at least 5 seconds have elapsed since the last RTCP packet was\n"
+"        received.\n"
+"      </li>\n"
+"    </ul>\n"
+"    <p>\n"
+"      The standard definition of RTP (<a\n"
+"        href='https://tools.ietf.org/html/rfc3550'\n"
+"        target='_blank'\n"
+"        >RFC 3550</a\n"
+"      >) describes a session as active whenever there is a maintained flow of\n"
+"      RTCP control packets, regardless of whether there is actual media flowing\n"
+"      through RTP data packets or not. The reasoning behind this is that, at any\n"
+"      given moment, a participant of an RTP session might temporarily stop\n"
+"      sending RTP data packets, but this wouldn't necessarily mean that the RTP\n"
+"      session as a whole is finished; it maybe just means that the participant\n"
+"      has some temporary issues but it will soon resume sending data. For this\n"
+"      reason, that an RTP session has really finished is something that is\n"
+"      considered only by the prolonged absence of RTCP control packets between\n"
+"      participants.\n"
+"    </p>\n"
+"    <p>\n"
+"      Since RTCP packets do not flow at a constant rate (for instance,\n"
+"      minimizing a browser window with a WebRTC's\n"
+"      <code>RTCPeerConnection</code> object might affect the sending interval),\n"
+"      it is not possible to immediately detect their absence and assume that the\n"
+"      RTP session has finished. Instead, there is a guard period of\n"
+"      approximately <strong>5 seconds</strong> of missing RTCP packets before\n"
+"      considering that the underlying RTP session is effectively finished, thus\n"
+"      triggering a <code>MediaStateChangedEvent = DISCONNECTED</code> event.\n"
+"    </p>\n"
+"    <p>\n"
+"      In other words, there is always a period during which there might be no\n"
+"      media flowing, but this event hasn't been fired yet. Nevertheless, this is\n"
+"      the most reliable and useful way of knowing what is the long-term, steady\n"
+"      state of RTP media exchange.\n"
+"    </p>\n"
+"    <p>\n"
+"      The :rom:evt:`ConnectionStateChanged` comes in contrast with more\n"
+"      instantaneous events such as MediaElement's\n"
+"      :rom:evt:`MediaFlowInStateChanged` and\n"
+"      :rom:evt:`MediaFlowOutStateChanged`, which are triggered almost\n"
+"      immediately after the RTP data packets stop flowing between RTP session\n"
+"      participants. This makes the <em>MediaFlow</em> events a good way to know\n"
+"      if participants are suffering from short-term intermittent connectivity\n"
+"      issues, but they are not enough to know if the connectivity issues are\n"
+"      just spurious network hiccups or are part of a more long-term\n"
+"      disconnection problem.\n"
+"    </p>\n"
+"  </li>\n"
+"</ul>\n"
+"<h2>Bitrate management</h2>\n"
+"<p>\n"
+"  <b>Bandwidth control</b> for the video component of the media session is done\n"
+"  here.\n"
+"  <strong>\n"
+"    Note that the default <em>MaxVideoSendBandwidth</em> is a VERY conservative\n"
+"    value, and leads to a low maximum video quality. Most applications will\n"
+"    probably want to increase this to higher values such as 2000 kbps (2 Mbps).\n"
+"  </strong>\n"
+"</p>\n"
+"<ul>\n"
+"  <li>\n"
+"    <b>Recv bandwidth</b>: Used to request a remote sender that its media\n"
+"    bitrate is within the requested range.\n"
+"    <ul>\n"
+"      <li>\n"
+"        <strong>MinVideoRecvBandwidth</strong>: Minimum inbound bitrate\n"
+"        requested by this endpoint. Signaled to compatible WebRTC and RTP\n"
+"        senders, as part of the REMB bandwidth estimation protocol.\n"
+"        <ul>\n"
+"          <li>Unit: kbps (kilobits per second).</li>\n"
+"          <li>Default: 0.</li>\n"
+"          <li>\n"
+"            Note: The actual minimum value is 30 kbps, even if a lower value is\n"
+"            set.\n"
+"          </li>\n"
+"        </ul>\n"
+"      </li>\n"
+"      <li>\n"
+"        <strong>MaxAudioRecvBandwidth</strong> and\n"
+"        <strong>MaxVideoRecvBandwidth</strong>: Maximum inbound bitrate\n"
+"        requested by this endpoint. Signaled to compatible WebRTC and RTP\n"
+"        senders as part of Kurento's REMB bandwidth estimations, and also as an\n"
+"        SDP bitrate attribute (<code>b=AS:{value}</code>, see\n"
+"        <a href='https://datatracker.ietf.org/doc/html/rfc8866#section-5.8'\n"
+"          >RFC 8866 Section 5.8. Bandwidth Information</a\n"
+"        >) in <i>sendrecv</i> and <i>recvonly</i> SDP Offers.\n"
+"        <ul>\n"
+"          <li>Unit: kbps (kilobits per second).</li>\n"
+"          <li>Default: 0 (unlimited).</li>\n"
+"        </ul>\n"
+"      </li>\n"
+"    </ul>\n"
+"  </li>\n"
+"  <li>\n"
+"    <b>Send bandwidth</b>: Used to control bitrate of the outbound media stream\n"
+"    sent to remote peers. It is important to keep in mind that outbound bitrate\n"
+"    ultimately depends on network and remote peer capabilities.\n"
+"    <ul>\n"
+"      <li>\n"
+"        <strong>MinVideoSendBandwidth</strong>: Minimum outbound bitrate sent by\n"
+"        this endpoint.\n"
+"        <ul>\n"
+"          <li>Unit: kbps (kilobits per second).</li>\n"
+"          <li>Default: 100.</li>\n"
+"          <li>\n"
+"            0 = unlimited: the video bitrate will drop as needed, even to the\n"
+"            lowest possible quality, which could make the video completely\n"
+"            blurry and pixelated, but would adapt better to losses caused by\n"
+"            network congestion.\n"
+"          </li>\n"
+"        </ul>\n"
+"      </li>\n"
+"      <li>\n"
+"        <strong>MaxVideoSendBandwidth</strong>: Maximum outbound bitrate sent by\n"
+"        this endpoint. Remote peers themselves might also announce a maximum\n"
+"        bitrate as part of their REMB bandwidth estimations, and also as an SDP\n"
+"        bitrate attribute (<code>b=AS:{value}</code>, see\n"
+"        <a href='https://datatracker.ietf.org/doc/html/rfc8866#section-5.8'\n"
+"          >RFC 8866 Section 5.8. Bandwidth Information</a\n"
+"        >) in <i>sendrecv</i> and <i>recvonly</i> SDP Offers or Answers. Kurento\n"
+"        will always give priority to bitrate limitations specified by remote\n"
+"        peers, over internal configurations.\n"
+"        <ul>\n"
+"          <li>Unit: kbps (kilobits per second).</li>\n"
+"          <li>Default: 500.</li>\n"
+"          <li>\n"
+"            0 = unlimited: the video bitrate will grow until all the available\n"
+"            network bandwidth is used by the stream.<br />\n"
+"            Note that this might have a bad effect if more than one stream is\n"
+"            running (as all of them would try to raise the video bitrate\n"
+"            indefinitely, until the network gets saturated).\n"
+"          </li>\n"
+"        </ul>\n"
+"      </li>\n"
+"      <li>\n"
+"        <strong>RembParams.rembOnConnect</strong>: Initial local REMB bandwidth\n"
+"        estimation that gets used when a new endpoint is connected. Only useful\n"
+"        for connections that are compatible with the REMB bandwidth estimation\n"
+"        protocol (such as most WebRTC peers).\n"
+"      </li>\n"
+"    </ul>\n"
+"  </li>\n"
+"</ul>\n"
+"<p>\n"
+"  <strong>\n"
+"    All bandwidth control parameters must be set before the SDP negotiation\n"
+"    takes place, and can't be modified afterwards.\n"
+"  </strong>\n"
+"</p>\n"
+"<p>\n"
+"  Take into consideration that setting a too high upper limit for the output\n"
+"  bandwidth can be a reason for the network connection to be congested quickly.\n"
+"</p>"
+
+msgstr ""
+
+#. core.BaseRtpEndpoint.minVideoRecvBandwidth
+msgid ""
+"Minimum inbound bitrate requested by this endpoint. Signaled to compatible\n"
+"WebRTC and RTP senders, as part of the REMB bandwidth estimation protocol.\n"
+"<p>\n"
+"  This is used to set a minimum value of local REMB during bandwidth estimation.\n"
+"  The REMB estimation will then be sent to remote peers, causing them to send\n"
+"  at least the indicated video bitrate. It follows that this parameter will only\n"
+"  have effect for remote peers that support the REMB bandwidth estimation\n"
+"  protocol (such as e.g. most web browsers compatible with WebRTC).\n"
+"</p>\n"
+"<ul>\n"
+"  <li>Unit: kbps (kilobits per second).</li>\n"
+"  <li>Default: 0.</li>\n"
+"  <li>\n"
+"    Note: The actual minimum value is 30 kbps, even if a lower value is set.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.BaseRtpEndpoint.minVideoSendBandwidth
+msgid ""
+"Minimum outbound bitrate sent by this endpoint.\n"
+"<p>\n"
+"  With this parameter you can control the minimum video quality that will be\n"
+"  sent when reacting to bad network conditions. Setting this parameter to a low\n"
+"  value permits the video quality to drop when the network conditions get worse.\n"
+"</p>\n"
+"<p>\n"
+"  Note that if you set this parameter too high (trying to avoid bad video\n"
+"  quality altogether), you would be limiting the adaptation ability of the\n"
+"  congestion control algorithm, and your stream might be unable to ever recover\n"
+"  from adverse network conditions.\n"
+"</p>\n"
+"<ul>\n"
+"  <li>Unit: kbps (kilobits per second).</li>\n"
+"  <li>Default: 100.</li>\n"
+"  <li>\n"
+"    0 = unlimited: the video bitrate will drop as needed, even to the lowest\n"
+"    possible quality, which could make the video completely blurry and\n"
+"    pixelated, but would adapt better to losses caused by network congestion.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.BaseRtpEndpoint.maxVideoSendBandwidth
+msgid ""
+"Maximum outbound bitrate sent by this endpoint. Remote peers themselves might\n"
+"also announce a maximum bitrate as part of their REMB bandwidth estimations, and\n"
+"also as an SDP bitrate attribute (<code>b=AS:{value}</code>, see\n"
+"<a href='https://datatracker.ietf.org/doc/html/rfc8866#section-5.8'\n"
+"  >RFC 8866 Section 5.8. Bandwidth Information</a\n"
+">) in <i>sendrecv</i> and <i>recvonly</i> SDP Offers or Answers. Kurento will\n"
+"always give priority to bitrate limitations specified by remote peers, over\n"
+"internal configurations.\n"
+"<p>\n"
+"  With this parameter you can control the maximum video quality that will be\n"
+"  sent when reacting to good network conditions. Setting this parameter to a\n"
+"  high value permits the video quality to raise when the network conditions get\n"
+"  better.\n"
+"</p>\n"
+"<p>\n"
+"  <strong>\n"
+"    Note that the default <em>MaxVideoSendBandwidth</em> is a VERY conservative\n"
+"    value, and leads to a low maximum video quality. Most applications will\n"
+"    probably want to increase this to higher values such as 2000 kbps (2 Mbps).\n"
+"  </strong>\n"
+"</p>\n"
+"<p>\n"
+"  The REMB congestion control algorithm works by gradually increasing the output\n"
+"  video bitrate, until the available bandwidth is fully used or the maximum send\n"
+"  bitrate has been reached. This is a slow, progressive change, which starts at\n"
+"  300 kbps by default. You can change the default starting point of REMB\n"
+"  estimations, by setting <code>RembParams.rembOnConnect</code>.\n"
+"</p>\n"
+"<ul>\n"
+"  <li>Unit: kbps (kilobits per second).</li>\n"
+"  <li>Default: 500.</li>\n"
+"  <li>\n"
+"    0 = unlimited: the video bitrate will grow until all the available network\n"
+"    bandwidth is used by the stream.<br />\n"
+"    Note that this might have a bad effect if more than one stream is running\n"
+"    (as all of them would try to raise the video bitrate indefinitely, until the\n"
+"    network gets saturated).\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.BaseRtpEndpoint.mediaState
+msgid ""
+"Media flow state.\n"
+"<ul>\n"
+"  <li>CONNECTED: There is an RTCP flow.</li>\n"
+"  <li>DISCONNECTED: No RTCP packets have been received for at least 5 sec.</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.BaseRtpEndpoint.connectionState
+msgid ""
+"Connection state.\n"
+"<ul>\n"
+"  <li>CONNECTED</li>\n"
+"  <li>DISCONNECTED</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.BaseRtpEndpoint.mtu
+msgid ""
+"Maximum Transmission Unit (MTU) used for RTP.\n"
+"<p>\n"
+"  This setting affects the maximum size that will be used by RTP payloads. You\n"
+"  can change it from the default, if you think that a different value would be\n"
+"  beneficial for the typical network settings of your application.\n"
+"</p>\n"
+"<p>\n"
+"  The default value is 1200 Bytes. This is the same as in <b>libwebrtc</b> (from\n"
+"  webrtc.org), as used by\n"
+"  <a\n"
+"    href='https://dxr.mozilla.org/mozilla-central/rev/b5c5ba07d3dbd0d07b66fa42a103f4df2c27d3a2/media/webrtc/trunk/webrtc/media/engine/constants.cc#16'\n"
+"    >Firefox</a\n"
+"  >\n"
+"  or\n"
+"  <a\n"
+"    href='https://source.chromium.org/chromium/external/webrtc/src/+/6dd488b2e55125644263e4837f1abd950d5e410d:media/engine/constants.cc;l=15'\n"
+"    >Chrome</a\n"
+"  >\n"
+"  . You can read more about this value in\n"
+"  <a\n"
+"    href='https://groups.google.com/d/topic/discuss-webrtc/gH5ysR3SoZI/discussion'\n"
+"    >Why RTP max packet size is 1200 in WebRTC?</a\n"
+"  >\n"
+"  .\n"
+"</p>\n"
+"<p>\n"
+"  <b>WARNING</b>: Change this value ONLY if you really know what you are doing\n"
+"  and you have strong reasons to do so. Do NOT change this parameter just\n"
+"  because it <i>seems</i> to work better for some reduced scope tests. The\n"
+"  default value is a consensus chosen by people who have deep knowledge about\n"
+"  network optimization.\n"
+"</p>\n"
+"<ul>\n"
+"  <li>Unit: Bytes.</li>\n"
+"  <li>Default: 1200.</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.BaseRtpEndpoint.rembParams
+msgid "Advanced parameters to configure the congestion control algorithm."
+msgstr ""
+
+#. core.BaseRtpEndpoint.requestKeyframe
+msgid ""
+"Force sending a new keyframe request to the upstream elements in the Kurento\n"
+"Pipeline, towards the associated producer. Only valid for video consumers."
+
+msgstr ""
+
+#. core.MediaElement
+msgid ""
+"The basic building block of the media server, that can be interconnected inside a pipeline.\n"
+"<p>\n"
+"  A :rom:cls:`MediaElement` is a module that encapsulates a specific media\n"
+"  capability, and that is able to exchange media with other MediaElements\n"
+"  through an internal element called <b>pad</b>.\n"
+"</p>\n"
+"<p>\n"
+"  A pad can be defined as an input or output interface. Input pads are called\n"
+"  sinks, and it's where the media elements receive media from other media\n"
+"  elements. Output interfaces are called sources, and it's the pad used by the\n"
+"  media element to feed media to other media elements. There can be only one\n"
+"  sink pad per media element. On the other hand, the number of source pads is\n"
+"  unconstrained. This means that a certain media element can receive media only\n"
+"  from one element at a time, while it can send media to many others. Pads are\n"
+"  created on demand, when the connect method is invoked. When two media elements\n"
+"  are connected, one media pad is created for each type of media connected. For\n"
+"  example, if you connect AUDIO and VIDEO between two media elements, each one\n"
+"  will need to create two new pads: one for AUDIO and one for VIDEO.\n"
+"</p>\n"
+"<p>\n"
+"  When media elements are connected, it can be the case that the encoding\n"
+"  required in both input and output pads is not the same, and thus it needs to\n"
+"  be transcoded. This is something that is handled transparently by the\n"
+"  MediaElement internals, but such transcoding has a toll in the form of a\n"
+"  higher CPU load, so connecting MediaElements that need media encoded in\n"
+"  different formats is something to consider as a high load operation. The event\n"
+"  `MediaTranscodingStateChanged` allows to inform the client application of\n"
+"  whether media transcoding is being enabled or not inside any MediaElement\n"
+"  object.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaElement.getSourceConnections
+msgid ""
+"Gets information about the sink pads of this media element.\n"
+"<p>\n"
+"  Since sink pads are the interface through which a media element gets it's\n"
+"  media, whatever is connected to an element's sink pad is formally a source of\n"
+"  media. Media can be filtered by type, or by the description given to the pad\n"
+"  though which both elements are connected.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaElement.getSourceConnections.mediaType
+msgid "One of :rom:attr:`MediaType.AUDIO`, :rom:attr:`MediaType.VIDEO` or :rom:attr:`MediaType.DATA`"
+msgstr ""
+
+#. core.MediaElement.getSourceConnections.description
+msgid "A textual description of the media source. Currently not used, aimed mainly for :rom:attr:`MediaType.DATA` sources"
+msgstr ""
+
+#. core.MediaElement.getSourceConnections
+msgid "A list of the connections information that are sending media to this element. The list will be empty if no sources are found."
+msgstr ""
+
+#. core.MediaElement.getSinkConnections
+msgid ""
+"Gets information about the source pads of this media element.\n"
+"<p>\n"
+"  Since source pads connect to other media element's sinks, this is formally the\n"
+"  sink of media from the element's perspective. Media can be filtered by type,\n"
+"  or by the description given to the pad though which both elements are\n"
+"  connected.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaElement.getSinkConnections.mediaType
+msgid "One of :rom:attr:`MediaType.AUDIO`, :rom:attr:`MediaType.VIDEO` or :rom:attr:`MediaType.DATA`"
+msgstr ""
+
+#. core.MediaElement.getSinkConnections.description
+msgid "A textual description of the media source. Currently not used, aimed mainly for :rom:attr:`MediaType.DATA` sources"
+msgstr ""
+
+#. core.MediaElement.getSinkConnections
+msgid "A list of the connections information that are receiving media from this element. The list will be empty if no sources are found."
+msgstr ""
+
+#. core.MediaElement.connect
+msgid ""
+"Connects two elements, with the media flowing from left to right.\n"
+"<p>\n"
+"  The element that invokes the connect will be the source of media, creating one\n"
+"  sink pad for each type of media connected. The element given as parameter to\n"
+"  the method will be the sink, and it will create one sink pad per media type\n"
+"  connected.\n"
+"</p>\n"
+"<p>\n"
+"  If otherwise not specified, all types of media are connected by default\n"
+"  (AUDIO, VIDEO and DATA). It is recommended to connect the specific types of\n"
+"  media if not all of them will be used. For this purpose, the connect method\n"
+"  can be invoked more than once on the same two elements, but with different\n"
+"  media types.\n"
+"</p>\n"
+"<p>\n"
+"  The connection is unidirectional. If a bidirectional connection is desired,\n"
+"  the position of the media elements must be inverted. For instance,\n"
+"  webrtc1.connect(webrtc2) is connecting webrtc1 as source of webrtc2. In order\n"
+"  to create a WebRTC one-2one conversation, the user would need to specify the\n"
+"  connection on the other direction with webrtc2.connect(webrtc1).\n"
+"</p>\n"
+"<p>\n"
+"  Even though one media element can have one sink pad per type of media, only\n"
+"  one media element can be connected to another at a given time. If a media\n"
+"  element is connected to another, the former will become the source of the sink\n"
+"  media element, regardless whether there was another element connected or not.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaElement.connect.sink
+msgid "the target :rom:cls:`MediaElement` that will receive media"
+msgstr ""
+
+#. core.MediaElement.connect.mediaType
+msgid "the :rom:enum:`MediaType` of the pads that will be connected"
+msgstr ""
+
+#. core.MediaElement.connect.sourceMediaDescription
+msgid "A textual description of the media source. Currently not used, aimed mainly for :rom:attr:`MediaType.DATA` sources"
+msgstr ""
+
+#. core.MediaElement.connect.sinkMediaDescription
+msgid "A textual description of the media source. Currently not used, aimed mainly for :rom:attr:`MediaType.DATA` sources"
+msgstr ""
+
+#. core.MediaElement.disconnect
+msgid "Disconnects two media elements. This will release the source pads of the source media element, and the sink pads of the sink media element."
+msgstr ""
+
+#. core.MediaElement.disconnect.sink
+msgid "the target :rom:cls:`MediaElement` that will stop receiving media"
+msgstr ""
+
+#. core.MediaElement.disconnect.mediaType
+msgid "the :rom:enum:`MediaType` of the pads that will be connected"
+msgstr ""
+
+#. core.MediaElement.disconnect.sourceMediaDescription
+msgid "A textual description of the media source. Currently not used, aimed mainly for :rom:attr:`MediaType.DATA` sources"
+msgstr ""
+
+#. core.MediaElement.disconnect.sinkMediaDescription
+msgid "A textual description of the media source. Currently not used, aimed mainly for :rom:attr:`MediaType.DATA` sources"
+msgstr ""
+
+#. core.MediaElement.setAudioFormat
+msgid ""
+"Set the type of data for the audio stream.\n"
+"<p>\n"
+"  MediaElements that do not support configuration of audio capabilities will\n"
+"  throw a MEDIA_OBJECT_ILLEGAL_PARAM_ERROR exception.\n"
+"</p>\n"
+"<p>\n"
+"  NOTE: This method is not implemented yet by the Media Server to do anything\n"
+"  useful.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaElement.setAudioFormat.caps
+msgid "The format for the stream of audio"
+msgstr ""
+
+#. core.MediaElement.setVideoFormat
+msgid ""
+"Set the type of data for the video stream.\n"
+"<p>\n"
+"  MediaElements that do not support configuration of video capabilities will\n"
+"  throw a MEDIA_OBJECT_ILLEGAL_PARAM_ERROR exception\n"
+"</p>\n"
+"<p>\n"
+"  NOTE: This method is not implemented yet by the Media Server to do anything\n"
+"  useful.\n"
+"</p>"
+
+msgstr ""
+
+#. core.MediaElement.setVideoFormat.caps
+msgid "The format for the stream of video"
+msgstr ""
+
+#. core.MediaElement.dumpGstreamerDot
+msgid ""
+"If GST_DEBUG_DUMP_DOT_DIR  environment variable is defined dumps in that directoy a file with the GStreamer dot of the Media Element.\n"
+"          <p>The element can be queried for certain type of data:</p>\n"
+"<ul>\n"
+"  <li>SHOW_ALL: default value</li>\n"
+"  <li>SHOW_CAPS_DETAILS</li>\n"
+"  <li>SHOW_FULL_PARAMS</li>\n"
+"  <li>SHOW_MEDIA_TYPE</li>\n"
+"  <li>SHOW_NON_DEFAULT_PARAMS</li>\n"
+"  <li>SHOW_STATES</li>\n"
+"  <li>SHOW_VERBOSE</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.MediaElement.dumpGstreamerDot.details
+msgid "Details of graph"
+msgstr ""
+
+#. core.MediaElement.getGstreamerDot
+msgid ""
+"Return a .dot file describing the topology of the media element.\n"
+"<p>The element can be queried for certain type of data:</p>\n"
+"<ul>\n"
+"  <li>SHOW_ALL: default value</li>\n"
+"  <li>SHOW_CAPS_DETAILS</li>\n"
+"  <li>SHOW_FULL_PARAMS</li>\n"
+"  <li>SHOW_MEDIA_TYPE</li>\n"
+"  <li>SHOW_NON_DEFAULT_PARAMS</li>\n"
+"  <li>SHOW_STATES</li>\n"
+"  <li>SHOW_VERBOSE</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.MediaElement.getGstreamerDot.details
+msgid "Details of graph"
+msgstr ""
+
+#. core.MediaElement.getGstreamerDot
+msgid "The dot graph."
+msgstr ""
+
+#. core.MediaElement.getStats
+msgid "Gets the statistics related to an endpoint. If no media type is specified, it returns statistics for all available types."
+msgstr ""
+
+#. core.MediaElement.getStats.mediaType
+msgid "One of :rom:attr:`MediaType.AUDIO` or :rom:attr:`MediaType.VIDEO`"
+msgstr ""
+
+#. core.MediaElement.getStats
+msgid "Delivers a successful result in the form of a RTC stats report. A RTC stats report represents a map between strings, identifying the inspected objects (RTCStats.id), and their corresponding RTCStats objects."
+msgstr ""
+
+#. core.MediaElement.isMediaFlowingIn
+msgid "This method indicates whether the media element is receiving media of a certain type. The media sink pad can be identified individually, if needed. It is only supported for AUDIO and VIDEO types, raising a MEDIA_OBJECT_ILLEGAL_PARAM_ERROR otherwise. If the pad indicated does not exist, if will return false."
+msgstr ""
+
+#. core.MediaElement.isMediaFlowingIn.mediaType
+msgid "One of :rom:attr:`MediaType.AUDIO` or :rom:attr:`MediaType.VIDEO`"
+msgstr ""
+
+#. core.MediaElement.isMediaFlowingIn.sinkMediaDescription
+msgid "Description of the sink"
+msgstr ""
+
+#. core.MediaElement.isMediaFlowingIn
+msgid "TRUE if there is media, FALSE in other case."
+msgstr ""
+
+#. core.MediaElement.isMediaFlowingOut
+msgid "This method indicates whether the media element is emitting media of a certain type. The media source pad can be identified individually, if needed. It is only supported for AUDIO and VIDEO types, raising a MEDIA_OBJECT_ILLEGAL_PARAM_ERROR otherwise. If the pad indicated does not exist, if will return false."
+msgstr ""
+
+#. core.MediaElement.isMediaFlowingOut.mediaType
+msgid "One of :rom:attr:`MediaType.AUDIO` or :rom:attr:`MediaType.VIDEO`"
+msgstr ""
+
+#. core.MediaElement.isMediaFlowingOut.sourceMediaDescription
+msgid "Description of the source"
+msgstr ""
+
+#. core.MediaElement.isMediaFlowingOut
+msgid "TRUE if there is media, FALSE in other case."
+msgstr ""
+
+#. core.MediaElement.isMediaTranscoding
+msgid ""
+"Indicates whether this media element is actively transcoding between input and output pads. This operation is only supported for AUDIO and VIDEO media types, raising a MEDIA_OBJECT_ILLEGAL_PARAM_ERROR otherwise.\n"
+"          The internal GStreamer processing bin can be indicated, if needed; if the bin doesn't exist, the return value will be FALSE."
+
+msgstr ""
+
+#. core.MediaElement.isMediaTranscoding.mediaType
+msgid "One of :rom:attr:`MediaType.AUDIO` or :rom:attr:`MediaType.VIDEO`"
+msgstr ""
+
+#. core.MediaElement.isMediaTranscoding.binName
+msgid "Internal name of the processing bin, as previously given by ``MediaTranscodingStateChanged``."
+msgstr ""
+
+#. core.MediaElement.isMediaTranscoding
+msgid "TRUE if media is being transcoded, FALSE otherwise."
+msgstr ""
+
+#. core.MediaElement.encoderBitrate
+msgid ""
+"Target video bitrate for media transcoding.\n"
+"<p>\n"
+"  The bitrate of a video has a direct impact on its perceived image quality.\n"
+"  Higher bitrate means higher quality, but also a larger amount of bytes to\n"
+"  transmit or store. Use this parameter to set the desired average bitrate in\n"
+"  videos that are transcoded by the media server.\n"
+"</p>\n"
+"<p>\n"
+"  This parameter is most useful for :rom:cls:`RecorderEndpoint` and\n"
+"  :rom:cls:`RtpEndpoint`: when media is being transcoded (either for streaming\n"
+"  or storing on disk), the resulting quality is directly controlled with this\n"
+"  value.\n"
+"</p>\n"
+"<p>\n"
+"  For :rom:cls:`WebRtcEndpoint`, this value should be left as default, as remote\n"
+"  WebRTC receivers will already send feedback to inform the media server about\n"
+"  what is the optimal bitrate to send.\n"
+"</p>\n"
+"<p>\n"
+"  Setting a value will only work if done before the media starts to flow.\n"
+"</p>\n"
+"<ul>\n"
+"  <li>Unit: bps (bits per second).</li>\n"
+"  <li>Default: 300000 (300 kbps).</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.MediaElement.minEncoderBitrate
+msgid ""
+"Minimum video bitrate for media transcoding.\n"
+"<p>\n"
+"  This parameter can be used to fine tune the automatic bitrate selection that\n"
+"  normally takes place within elements that are able to dynamically change the\n"
+"  encoding bitrate according to the conditions of the streaming, such as\n"
+"  :rom:cls:`WebRtcEndpoint`.\n"
+"</p>\n"
+"<p>\n"
+"  This should be left as default in most cases, given that remote WebRTC\n"
+"  receivers already send feedback to inform the media server about what is the\n"
+"  optimal bitrate to send. Otherwise, this parameter could be used for example\n"
+"  to force a higher bitrate than what is being requested by receivers.\n"
+"</p>\n"
+"<p>\n"
+"  Setting a value will only work if done before the media starts to flow.\n"
+"</p>\n"
+"<ul>\n"
+"  <li>Unit: bps (bits per second).</li>\n"
+"  <li>Default: 0.</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.MediaElement.maxEncoderBitrate
+msgid ""
+"Maximum video bitrate for media transcoding.\n"
+"<p>\n"
+"  This parameter can be used to fine tune the automatic bitrate selection that\n"
+"  normally takes place within elements that are able to dynamically change the\n"
+"  encoding bitrate according to the conditions of the streaming, such as\n"
+"  :rom:cls:`WebRtcEndpoint`.\n"
+"</p>\n"
+"<p>\n"
+"  This should be left as default in most cases, given that remote WebRTC\n"
+"  receivers already send feedback to inform the media server about what is the\n"
+"  optimal bitrate to send. Otherwise, this parameter could be used for example\n"
+"  to limit the total bitrate that is handled by the server, by setting a low\n"
+"  maximum output for all endpoints.\n"
+"</p>\n"
+"<p>\n"
+"  This should be left as default in most cases, given that remote WebRTC\n"
+"  receivers already send feedback to inform the media server about what is the\n"
+"  optimal bitrate to send. Otherwise, this parameter could be used for example\n"
+"  to limit the total bitrate that is handled by the server, by setting a low\n"
+"  maximum output for all endpoints.\n"
+"</p>\n"
+"<p>\n"
+"  Setting a value will only work if done before the media starts to flow.\n"
+"</p>\n"
+"<ul>\n"
+"  <li>Unit: bps (bits per second).</li>\n"
+"  <li>Default: 0.</li>\n"
+"  <li>\n"
+"    0 = unlimited. Encoding performed with bitrate as requested by receivers.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.UriEndpointState
+msgid "State of the endpoint"
+msgstr "엔드포인트의 상태"
+
+#. core.ServerInfo
+msgid "Description of the media server"
+msgstr ""
+
+#. core.ServerInfo.version
+msgid "MediaServer version"
+msgstr ""
+
+#. core.ServerInfo.modules
+msgid "Descriptor of all modules loaded by the server"
+msgstr ""
+
+#. core.ServerInfo.type
+msgid "Describes the type of media server"
+msgstr ""
+
+#. core.ServerInfo.capabilities
+msgid "Describes the capabilities that this server supports"
+msgstr ""
+
+#. core.ServerType
+msgid "Indicates if the server is a real media server or a proxy"
+msgstr ""
+
+#. core.GstreamerDotDetails
+msgid "Details of gstreamer dot graphs"
+msgstr "GStreamer dot 그래프의 상세 수준"
+
+#. core.ModuleInfo
+msgid "Description of a loaded modules"
+msgstr ""
+
+#. core.ModuleInfo.version
+msgid "Module version"
+msgstr ""
+
+#. core.ModuleInfo.name
+msgid "Module name"
+msgstr ""
+
+#. core.ModuleInfo.generationTime
+msgid "Time that this module was generated"
+msgstr ""
+
+#. core.ModuleInfo.factories
+msgid "Module available factories"
+msgstr ""
+
+#. core.MediaState
+msgid "State of the media."
+msgstr "미디어의 상태."
+
+#. core.MediaFlowState
+msgid "Flowing state of the media."
+msgstr "미디어의 흐름 상태."
+
+#. core.MediaTranscodingState
+msgid "Transcoding state for a media."
+msgstr ""
+
+#. core.ConnectionState
+msgid "State of the connection."
+msgstr "연결 상태."
+
+#. core.MediaType
+msgid ""
+"Type of media stream to be exchanged.\n"
+"Can take the values AUDIO, DATA or VIDEO."
+
+msgstr ""
+"교환할 미디어 스트림의 유형.\n"
+"AUDIO, DATA 또는 VIDEO 값을 사용할 수 있습니다."
+
+#. core.FilterType
+msgid ""
+"Type of filter to be created.\n"
+"Can take the values AUDIO, VIDEO or AUTODETECT."
+
+msgstr ""
+
+#. core.VideoCodec
+msgid "Codec used for transmission of video."
+msgstr ""
+
+#. core.AudioCodec
+msgid "Codec used for transmission of audio."
+msgstr ""
+
+#. core.Fraction
+msgid "Type that represents a fraction of an integer numerator over an integer denominator"
+msgstr ""
+
+#. core.Fraction.numerator
+msgid "the numerator of the fraction"
+msgstr ""
+
+#. core.Fraction.denominator
+msgid "the denominator of the fraction"
+msgstr ""
+
+#. core.AudioCaps
+msgid "Format for audio media"
+msgstr ""
+
+#. core.AudioCaps.codec
+msgid "Audio codec"
+msgstr ""
+
+#. core.AudioCaps.bitrate
+msgid "Bitrate"
+msgstr ""
+
+#. core.VideoCaps
+msgid "Format for video media"
+msgstr ""
+
+#. core.VideoCaps.codec
+msgid "Video codec"
+msgstr ""
+
+#. core.VideoCaps.framerate
+msgid "Framerate"
+msgstr ""
+
+#. core.ElementConnectionData.source
+msgid "The source element in the connection"
+msgstr ""
+
+#. core.ElementConnectionData.sink
+msgid "The sink element in the connection"
+msgstr ""
+
+#. core.ElementConnectionData.type
+msgid "MediaType of the connection"
+msgstr ""
+
+#. core.ElementConnectionData.sourceDescription
+msgid "Description of source media. Could be empty."
+msgstr ""
+
+#. core.ElementConnectionData.sinkDescription
+msgid "Description of sink media. Could be empty."
+msgstr ""
+
+#. core.Tag
+msgid "Pair key-value with info about a MediaObject"
+msgstr "MediaObject에 대한 정보를 담는 키-값 쌍"
+
+#. core.Tag.key
+msgid "Tag key"
+msgstr "태그 키"
+
+#. core.Tag.value
+msgid "Tag Value"
+msgstr "태그 값"
+
+#. core.StatsType
+msgid "The type of the object."
+msgstr ""
+
+#. core.MediaLatencyStat
+msgid "A dictionary that represents the stats gathered."
+msgstr ""
+
+#. core.MediaLatencyStat.name
+msgid "The identifier of the media stream"
+msgstr ""
+
+#. core.MediaLatencyStat.type
+msgid "Type of media stream"
+msgstr ""
+
+#. core.MediaLatencyStat.avg
+msgid "The average time that buffers take to get on the input pad of this element"
+msgstr ""
+
+#. core.Stats
+msgid "A dictionary that represents the stats gathered."
+msgstr ""
+
+#. core.Stats.id
+msgid "A unique id that is associated with the object that was inspected to produce this Stats object."
+msgstr ""
+
+#. core.Stats.type
+msgid "The type of this object."
+msgstr ""
+
+#. core.Stats.timestampMillis
+msgid "The timestamp associated with this event: Milliseconds elapsed since the UNIX Epoch (Jan 1, 1970, UTC)."
+msgstr ""
+
+#. core.ElementStats
+msgid "A dictionary that represents the stats gathered in the media element."
+msgstr ""
+
+#. core.ElementStats.inputLatency
+msgid "The average time that buffers take to get on the input pads of this element in nano seconds"
+msgstr ""
+
+#. core.EndpointStats
+msgid "A dictionary that represents the stats gathered in the endpoint element."
+msgstr ""
+
+#. core.EndpointStats.E2ELatency
+msgid "The average end to end latency for each media stream measured in nano seconds"
+msgstr ""
+
+#. core.RTCStats
+msgid "An RTCStats dictionary represents the stats gathered."
+msgstr ""
+
+#. core.RTCRTPStreamStats
+msgid "Statistics for the RTP stream"
+msgstr ""
+
+#. core.RTCRTPStreamStats.ssrc
+msgid "The synchronized source SSRC"
+msgstr ""
+
+#. core.RTCRTPStreamStats.associateStatsId
+msgid "The associateStatsId is used for looking up the corresponding (local/remote) RTCStats object for a given SSRC."
+msgstr ""
+
+#. core.RTCRTPStreamStats.isRemote
+msgid "false indicates that the statistics are measured locally, while true indicates that the measurements were done at the remote endpoint and reported in an RTCP RR/XR."
+msgstr ""
+
+#. core.RTCRTPStreamStats.mediaTrackId
+msgid "Track identifier."
+msgstr ""
+
+#. core.RTCRTPStreamStats.transportId
+msgid "It is a unique identifier that is associated to the object that was inspected to produce the RTCTransportStats associated with this RTP stream."
+msgstr ""
+
+#. core.RTCRTPStreamStats.codecId
+msgid "The codec identifier"
+msgstr ""
+
+#. core.RTCRTPStreamStats.firCount
+msgid "Count the total number of Full Intra Request (FIR) packets received by the sender. This metric is only valid for video and is sent by receiver."
+msgstr ""
+
+#. core.RTCRTPStreamStats.pliCount
+msgid "Count the total number of Packet Loss Indication (PLI) packets received by the sender and is sent by receiver."
+msgstr ""
+
+#. core.RTCRTPStreamStats.nackCount
+msgid "Count the total number of Negative ACKnowledgement (NACK) packets received by the sender and is sent by receiver."
+msgstr ""
+
+#. core.RTCRTPStreamStats.sliCount
+msgid "Count the total number of Slice Loss Indication (SLI) packets received by the sender. This metric is only valid for video and is sent by receiver."
+msgstr ""
+
+#. core.RTCRTPStreamStats.remb
+msgid "The Receiver Estimated Maximum Bitrate (REMB). This metric is only valid for video."
+msgstr ""
+
+#. core.RTCRTPStreamStats.packetsLost
+msgid "Total number of RTP packets lost for this SSRC."
+msgstr ""
+
+#. core.RTCRTPStreamStats.fractionLost
+msgid "The fraction packet loss reported for this SSRC."
+msgstr ""
+
+#. core.RTCCodec
+msgid "RTC codec statistics"
+msgstr ""
+
+#. core.RTCCodec.payloadType
+msgid "Payload type as used in RTP encoding."
+msgstr ""
+
+#. core.RTCCodec.codec
+msgid "e.g., video/vp8 or equivalent."
+msgstr ""
+
+#. core.RTCCodec.clockRate
+msgid "Represents the media sampling rate."
+msgstr ""
+
+#. core.RTCCodec.channels
+msgid "Use 2 for stereo, missing for most other cases."
+msgstr ""
+
+#. core.RTCCodec.parameters
+msgid "From the SDP description line."
+msgstr ""
+
+#. core.RTCInboundRTPStreamStats
+msgid "Statistics that represents the measurement metrics for the incoming media stream."
+msgstr ""
+
+#. core.RTCInboundRTPStreamStats.packetsReceived
+msgid "Total number of RTP packets received for this SSRC."
+msgstr ""
+
+#. core.RTCInboundRTPStreamStats.bytesReceived
+msgid "Total number of bytes received for this SSRC."
+msgstr ""
+
+#. core.RTCInboundRTPStreamStats.jitter
+msgid "Packet Jitter measured in seconds for this SSRC."
+msgstr ""
+
+#. core.RTCOutboundRTPStreamStats
+msgid "Statistics that represents the measurement metrics for the outgoing media stream."
+msgstr ""
+
+#. core.RTCOutboundRTPStreamStats.packetsSent
+msgid "Total number of RTP packets sent for this SSRC."
+msgstr ""
+
+#. core.RTCOutboundRTPStreamStats.bytesSent
+msgid "Total number of bytes sent for this SSRC."
+msgstr ""
+
+#. core.RTCOutboundRTPStreamStats.targetBitrate
+msgid "Presently configured bitrate target of this SSRC, in bits per second."
+msgstr ""
+
+#. core.RTCOutboundRTPStreamStats.roundTripTime
+msgid "Estimated round trip time (seconds) for this SSRC based on the RTCP timestamp."
+msgstr ""
+
+#. core.RTCPeerConnectionStats
+msgid "Statistics related to the peer connection."
+msgstr ""
+
+#. core.RTCPeerConnectionStats.dataChannelsOpened
+msgid "Represents the number of unique datachannels opened."
+msgstr ""
+
+#. core.RTCPeerConnectionStats.dataChannelsClosed
+msgid "Represents the number of unique datachannels closed."
+msgstr ""
+
+#. core.RTCMediaStreamStats
+msgid "Statistics related to the media stream."
+msgstr ""
+
+#. core.RTCMediaStreamStats.streamIdentifier
+msgid "Stream identifier."
+msgstr ""
+
+#. core.RTCMediaStreamStats.trackIds
+msgid "This is the id of the stats object, not the track.id."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats
+msgid "Statistics related to the media stream."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.trackIdentifier
+msgid "Represents the track.id property."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.remoteSource
+msgid "true indicates that this is a remote source. false in other case."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.ssrcIds
+msgid "Synchronized sources."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.frameWidth
+msgid "Only makes sense for video media streams and represents the width of the video frame for this SSRC."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.frameHeight
+msgid "Only makes sense for video media streams and represents the height of the video frame for this SSRC."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.framesPerSecond
+msgid "Only valid for video. It represents the nominal FPS value."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.framesSent
+msgid "Only valid for video. It represents the total number of frames sent for this SSRC."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.framesReceived
+msgid "Only valid for video and when remoteSource is set to true. It represents the total number of frames received for this SSRC."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.framesDecoded
+msgid "Only valid for video. It represents the total number of frames correctly decoded for this SSRC."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.framesDropped
+msgid "Only valid for video. The total number of frames dropped pre-decoding or dropped because the frame missed its display deadline."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.framesCorrupted
+msgid "Only valid for video. The total number of corrupted frames that have been detected."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.audioLevel
+msgid "Only valid for audio, and the value is between 0..1 (linear), where 1.0 represents 0 dBov."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.echoReturnLoss
+msgid "Only present on audio tracks sourced from a microphone where echo cancellation is applied. Calculated in decibels."
+msgstr ""
+
+#. core.RTCMediaStreamTrackStats.echoReturnLossEnhancement
+msgid "Only present on audio tracks sourced from a microphone where echo cancellation is applied."
+msgstr ""
+
+#. core.RTCDataChannelState
+msgid "Represents the state of the RTCDataChannel"
+msgstr ""
+
+#. core.RTCDataChannelStats
+msgid "Statistics related to RTC data channels."
+msgstr ""
+
+#. core.RTCDataChannelStats.label
+msgid "The RTCDatachannel label."
+msgstr ""
+
+#. core.RTCDataChannelStats.protocol
+msgid "The protocol used."
+msgstr ""
+
+#. core.RTCDataChannelStats.datachannelid
+msgid "The RTCDatachannel identifier."
+msgstr ""
+
+#. core.RTCDataChannelStats.state
+msgid "The state of the RTCDatachannel."
+msgstr ""
+
+#. core.RTCDataChannelStats.messagesSent
+msgid "Represents the total number of API 'message' events sent."
+msgstr ""
+
+#. core.RTCDataChannelStats.bytesSent
+msgid "Represents the total number of payload bytes sent on this RTCDatachannel, i.e., not including headers or padding."
+msgstr ""
+
+#. core.RTCDataChannelStats.messagesReceived
+msgid "Represents the total number of API 'message' events received."
+msgstr ""
+
+#. core.RTCDataChannelStats.bytesReceived
+msgid "Represents the total number of bytes received on this RTCDatachannel, i.e., not including headers or padding."
+msgstr ""
+
+#. core.RTCTransportStats
+msgid "Statistics related to RTC data channels."
+msgstr ""
+
+#. core.RTCTransportStats.bytesSent
+msgid "Represents the total number of payload bytes sent on this PeerConnection, i.e., not including headers or padding."
+msgstr ""
+
+#. core.RTCTransportStats.bytesReceived
+msgid "Represents the total number of bytes received on this PeerConnection, i.e., not including headers or padding."
+msgstr ""
+
+#. core.RTCTransportStats.rtcpTransportStatsId
+msgid "If RTP and RTCP are not multiplexed, this is the id of the transport that gives stats for the RTCP component, and this record has only the RTP component stats."
+msgstr ""
+
+#. core.RTCTransportStats.activeConnection
+msgid "Set to true when transport is active."
+msgstr ""
+
+#. core.RTCTransportStats.selectedCandidatePairId
+msgid "It is a unique identifier that is associated to the object that was inspected to produce the RTCIceCandidatePairStats associated with this transport."
+msgstr ""
+
+#. core.RTCTransportStats.localCertificateId
+msgid "For components where DTLS is negotiated, give local certificate."
+msgstr ""
+
+#. core.RTCTransportStats.remoteCertificateId
+msgid "For components where DTLS is negotiated, give remote certificate."
+msgstr ""
+
+#. core.RTCStatsIceCandidateType
+msgid "Types of candidates"
+msgstr ""
+
+#. core.RTCIceCandidateAttributes.ipAddress
+msgid "It is the IP address of the candidate, allowing for IPv4 addresses, IPv6 addresses, and fully qualified domain names (FQDNs)."
+msgstr ""
+
+#. core.RTCIceCandidateAttributes.portNumber
+msgid "It is the port number of the candidate."
+msgstr ""
+
+#. core.RTCIceCandidateAttributes.transport
+msgid "Valid values for transport is one of udp and tcp. Based on the 'transport' defined in [RFC5245] section 15.1."
+msgstr ""
+
+#. core.RTCIceCandidateAttributes.candidateType
+msgid "The enumeration RTCStatsIceCandidateType is based on the cand-type defined in [RFC5245] section 15.1."
+msgstr ""
+
+#. core.RTCIceCandidateAttributes.priority
+msgid "Represents the priority of the candidate"
+msgstr ""
+
+#. core.RTCIceCandidateAttributes.addressSourceUrl
+msgid "The URL of the TURN or STUN server indicated in the RTCIceServers that translated this IP address."
+msgstr ""
+
+#. core.RTCStatsIceCandidatePairState
+msgid "Represents the state of the checklist for the local and remote candidates in a pair."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.transportId
+msgid "It is a unique identifier that is associated to the object that was inspected to produce the RTCTransportStats associated with this candidate pair."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.localCandidateId
+msgid "It is a unique identifier that is associated to the object that was inspected to produce the RTCIceCandidateAttributes for the local candidate associated with this candidate pair."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.remoteCandidateId
+msgid "It is a unique identifier that is associated to the object that was inspected to produce the RTCIceCandidateAttributes for the remote candidate associated with this candidate pair."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.state
+msgid "Represents the state of the checklist for the local and remote candidates in a pair."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.priority
+msgid "Calculated from candidate priorities as defined in [RFC5245] section 5.7.2."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.nominated
+msgid "Related to updating the nominated flag described in Section 7.1.3.2.4 of [RFC5245]."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.writable
+msgid "Has gotten ACK to an ICE request."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.readable
+msgid "Has gotten a valid incoming ICE request."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.bytesSent
+msgid "Represents the total number of payload bytes sent on this candidate pair, i.e., not including headers or padding."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.bytesReceived
+msgid "Represents the total number of payload bytes received on this candidate pair, i.e., not including headers or padding."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.roundTripTime
+msgid "Represents the RTT computed by the STUN connectivity checks"
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.availableOutgoingBitrate
+msgid "Measured in Bits per second, and is implementation dependent. It may be calculated by the underlying congestion control."
+msgstr ""
+
+#. core.RTCIceCandidatePairStats.availableIncomingBitrate
+msgid "Measured in Bits per second, and is implementation dependent. It may be calculated by the underlying congestion control."
+msgstr ""
+
+#. core.RTCCertificateStats.fingerprint
+msgid "Only use the fingerprint value as defined in Section 5 of [RFC4572]."
+msgstr ""
+
+#. core.RTCCertificateStats.fingerprintAlgorithm
+msgid "For instance, 'sha-256'."
+msgstr ""
+
+#. core.RTCCertificateStats.base64Certificate
+msgid "For example, DER-encoded, base-64 representation of a certificate."
+msgstr ""
+
+#. core.CodecConfiguration
+msgid "Defines specific configuration for codecs"
+msgstr ""
+
+#. core.CodecConfiguration.name
+msgid "Name of the codec. Must follow this format: <code>encoding name/clock rate[encoding parameters]</code>"
+msgstr ""
+
+#. core.CodecConfiguration.properties
+msgid "String used for tuning codec properties"
+msgstr ""
+
+#. core.RembParams
+msgid "Defines values for parameters of congestion control"
+msgstr ""
+
+#. core.RembParams.packetsRecvIntervalTop
+msgid ""
+"Size of the RTP packets history to smooth fraction-lost.\n"
+"Units: num of packets"
+
+msgstr ""
+
+#. core.RembParams.exponentialFactor
+msgid ""
+"Factor used to increase exponentially the next REMB when it is below the threshold.\n"
+"REMB[i+1] = REMB[i] * (1 + exponentialFactor)"
+
+msgstr ""
+
+#. core.RembParams.linealFactorMin
+msgid ""
+"Set the min of the factor used to increase linearly the next REMB when it is over the threshold.\n"
+"Units: bps (bits per second).\n"
+"REMB[i+1] = REMB[i] + MIN (linealFactorMin, linealFactor)"
+
+msgstr ""
+
+#. core.RembParams.linealFactorGrade
+msgid ""
+"Determine the value of the next linearFactor based on the threshold and the current REMB. Taking into account that the frequency of updating is 500ms, the default value makes that the last REMB is reached in 60secs.\n"
+"linealFactor = (REMB - TH) / linealFactorGrade"
+
+msgstr ""
+
+#. core.RembParams.decrementFactor
+msgid ""
+"Determine how much is decreased the current REMB when too losses are detected.\n"
+"REMB[i+1] = REMB[i] * decrementFactor"
+
+msgstr ""
+
+#. core.RembParams.thresholdFactor
+msgid ""
+"Determine the next threshold (TH) when too losses are detected.\n"
+"TH[i+1] = REMB[i] * thresholdFactor"
+
+msgstr ""
+
+#. core.RembParams.upLosses
+msgid "Max fraction-lost to no determine too losses. This value is the denominator of the fraction N/256, so the default value is about 4% of losses (12/256)"
+msgstr ""
+
+#. core.RembParams.rembOnConnect
+msgid ""
+"Initial local REMB bandwidth estimation that gets propagated when a new endpoint is connected.\n"
+"<p>\n"
+"  The REMB congestion control algorithm works by gradually increasing the output\n"
+"  video bitrate, until the available bandwidth is fully used or the maximum send\n"
+"  bitrate has been reached. This is a slow, progressive change, which starts at\n"
+"  300 kbps by default. You can change the default starting point of REMB\n"
+"  estimations, by setting this parameter.\n"
+"</p>\n"
+"<p>\n"
+"  <b>WARNING</b>: If you set this parameter to a high value that is\n"
+"  <i>higher than the network capacity</i>, then all endpoints will start already\n"
+"  in a congested state, providing very bad video quality until the congestion\n"
+"  control algorithm is able to recover from the situation. Network congestion is\n"
+"  very unpredictable, so be careful when changing this parameter; for most use\n"
+"  cases it is safer to just start with a low initial value and allow the REMB\n"
+"  algorithm to raise until the optimum bitrate is reached.\n"
+"</p>\n"
+"<ul>\n"
+"  <li>Unit: bps (bits per second).</li>\n"
+"  <li>Default: 300000 (300 kbps).</li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.OfferOptions
+msgid "Used to customize the offer created by <code>SdpEndpoint.generateOffer</code>."
+msgstr ""
+
+#. core.OfferOptions.offerToReceiveAudio
+msgid "Whether or not to offer to the remote peer the opportunity to send audio."
+msgstr ""
+
+#. core.OfferOptions.offerToReceiveVideo
+msgid "Whether or not to offer to the remote peer the opportunity to send video."
+msgstr ""
+
+#. core.RaiseBase.source
+msgid "Object that raised the event"
+msgstr ""
+
+#. core.RaiseBase.timestampMillis
+msgid "The timestamp associated with this event: Milliseconds elapsed since the UNIX Epoch (Jan 1, 1970, UTC)."
+msgstr ""
+
+#. core.Error
+msgid "Fired whenever an undefined error related to the MediaObject has occurred"
+msgstr ""
+
+#. core.Error.description
+msgid "Textual description of the error"
+msgstr ""
+
+#. core.Error.errorCode
+msgid "Server side integer error code"
+msgstr ""
+
+#. core.Error.type
+msgid "Integer code as a String"
+msgstr ""
+
+#. core.MediaSessionTerminated
+msgid ""
+"Event raised when the endpoint has finished its operation and the connection has\n"
+"been tore down.\n"
+"<p>This event contains no data, and will be raised in these scenarios:</p>\n"
+"<ul>\n"
+"  <li>\n"
+"    An <em>HttpEndpoint</em> has finished serving on its URL, or the URL\n"
+"    expired.\n"
+"  </li>\n"
+"</ul>"
+
+msgstr ""
+
+#. core.MediaSessionStarted
+msgid ""
+"Event raised when the endpoint has successfully finished the signaling stage,\n"
+"and is ready for establishing a connection.\n"
+"<p>\n"
+"  This event is a simplified version of the WebRTC's\n"
+"  <a\n"
+"    href='https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/signalingstatechange_event'\n"
+"    >RTCPeerConnection.signalingstatechange event</a\n"
+"  >, and can be used to verify that the endpoint has been able to finish\n"
+"  negotiations at the signaling plane.\n"
+"</p>\n"
+"<p>It contains no data, and will be raised in these scenarios:</p>\n"
+"<ul>\n"
+"  <li>\n"
+"    A call to <code>SdpEndpoint.processOffer()</code> has processed a remote\n"
+"    <i>SDP Offer</i> and has generated a local <i>SDP Answer</i>. Equivalent to\n"
+"    WebRTC's\n"
+"    <a\n"
+"      href='https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/signalingState#have-local-pranswer'\n"
+"      >have-local-pranswer</a\n"
+"    >.\n"
+"  </li>\n"
+"  <li>\n"
+"    A call to <code>SdpEndpoint.processAnswer()</code> has processed a remote\n"
+"    <i>SDP Answer</i>. Equivalent to WebRTC's\n"
+"    <a\n"
+"      href='https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/signalingState#have-remote-pranswer'\n"
+"      >have-remote-pranswer</a\n"
+"    >.\n"
+"  </li>\n"
+"  <li>\n"
+"    An <em>HttpEndpoint</em> has received a <i>GET</i> or <i>POST</i> request.\n"
+"  </li>\n"
+"</ul>\n"
+"<p>\n"
+"  Note that <i>SdpEndpoint</i> is the\n"
+"  <a\n"
+"    href='https://doc-kurento.readthedocs.io/en/latest/features/kurento_modules.html#endpoints'\n"
+"    >base class of the RTP classes</a\n"
+"  >, so this description applies to both <i>RtpEndpoint</i> and\n"
+"  <i>WebRtcEndpoint</i>.\n"
+"</p>"
+
+msgstr ""
+
+#. core.Media
+msgid "Base for all events raised by elements in the Kurento media server."
+msgstr ""
+
+#. core.Media.type
+msgid "Type of event that was raised"
+msgstr ""
+
+#. core.ObjectCreated
+msgid "Indicates that an object has been created on the media server"
+msgstr ""
+
+#. core.ObjectCreated.object
+msgid "The object that has been created"
+msgstr ""
+
+#. core.ObjectDestroyed
+msgid "Indicates that an object has been destroyed on the media server"
+msgstr ""
+
+#. core.ObjectDestroyed.objectId
+msgid "The id of the object that has been destroyed"
+msgstr ""
+
+#. core.MediaStateChanged
+msgid ""
+"This event is fired when the media connection between two peers changes, based on the RTCP packet flow. It contains the old and the new state. Possible values are\n"
+"      <ul>\n"
+"        <li>CONNECTED</li>\n"
+"        <li>DISCONNECTED</li>\n"
+"      </ul>"
+
+msgstr ""
+
+#. core.MediaStateChanged.oldState
+msgid "The previous state"
+msgstr ""
+
+#. core.MediaStateChanged.newState
+msgid "The new state"
+msgstr ""
+
+#. core.ConnectionStateChanged
+msgid ""
+"This event is raised when the connection between two peers changes. It contains the old and the new state. Possible values are\n"
+"      <ul>\n"
+"        <li>CONNECTED</li>\n"
+"        <li>DISCONNECTED</li>\n"
+"      </ul>"
+
+msgstr ""
+
+#. core.ConnectionStateChanged.oldState
+msgid "The previous state"
+msgstr ""
+
+#. core.ConnectionStateChanged.newState
+msgid "The new state"
+msgstr ""
+
+#. core.MediaFlowOutStateChanged
+msgid ""
+"Fired when the outgoing media flow begins or ends. The event contains:\n"
+"      <ul>\n"
+"        <li>State: whether the endpoint is sending media (FLOWING) or not (NOT_FLOWING).</li>\n"
+"        <li>padName. The name of the pad that changed state.</li>\n"
+"        <li>MediaType: The type of media flowing.</li>\n"
+"      </ul>"
+
+msgstr ""
+
+#. core.MediaFlowOutStateChanged.state
+msgid "Current media state"
+msgstr ""
+
+#. core.MediaFlowOutStateChanged.padName
+msgid "Name of the pad which has media"
+msgstr ""
+
+#. core.MediaFlowOutStateChanged.mediaType
+msgid "Type of media that is flowing"
+msgstr ""
+
+#. core.MediaFlowInStateChanged
+msgid ""
+"Fired when the incoming media flow begins or ends. The event contains:\n"
+"      <ul>\n"
+"        <li>State: whether the endpoint is receiving media (FLOWING) or not (NOT_FLOWING).</li>\n"
+"        <li>padName. The name of the pad that changed state.</li>\n"
+"        <li>MediaType: The type of media flowing.</li>\n"
+"      </ul>"
+
+msgstr ""
+
+#. core.MediaFlowInStateChanged.state
+msgid "Current media state"
+msgstr ""
+
+#. core.MediaFlowInStateChanged.padName
+msgid "Name of the pad which has media"
+msgstr ""
+
+#. core.MediaFlowInStateChanged.mediaType
+msgid "Type of media that is flowing"
+msgstr ""
+
+#. core.MediaTranscodingStateChanged
+msgid "Event fired when an incoming media begins and codec transcoding is either required or not."
+msgstr ""
+
+#. core.MediaTranscodingStateChanged.state
+msgid "Current transcoding state; either enabled or disabled."
+msgstr ""
+
+#. core.MediaTranscodingStateChanged.binName
+msgid "Name of the GStreamer bin which is processing the media."
+msgstr ""
+
+#. core.MediaTranscodingStateChanged.mediaType
+msgid "Type of media that is being processed; either audio or video."
+msgstr ""
+
+#. core.ElementConnected
+msgid "Indicates that an element has been connected to another"
+msgstr ""
+
+#. core.ElementConnected.sink
+msgid "sink element in new connection"
+msgstr ""
+
+#. core.ElementConnected.mediaType
+msgid "Media type of the connection"
+msgstr ""
+
+#. core.ElementConnected.sourceMediaDescription
+msgid "Description of the source media"
+msgstr ""
+
+#. core.ElementConnected.sinkMediaDescription
+msgid "Description of the sink media"
+msgstr ""
+
+#. core.ElementDisconnected
+msgid "Indicates that an element has been disconnected from another"
+msgstr ""
+
+#. core.ElementDisconnected.sink
+msgid "sink element in previous connection"
+msgstr ""
+
+#. core.ElementDisconnected.mediaType
+msgid "Media type of the previous connection"
+msgstr ""
+
+#. core.ElementDisconnected.sourceMediaDescription
+msgid "Description of the source media"
+msgstr ""
+
+#. core.ElementDisconnected.sinkMediaDescription
+msgid "Description of the sink media"
+msgstr ""
+
+#. core.UriEndpointStateChanged
+msgid "Indicates the new state of the endpoint"
+msgstr ""
+
+#. core.UriEndpointStateChanged.state
+msgid "the new state"
+msgstr ""
+

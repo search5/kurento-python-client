@@ -1,0 +1,31 @@
+[project]
+name = "kurento-client"
+version = "7.3.1"
+description = "Kurento Media Server 7.x Python Client"
+requires-python = ">=3.11"
+dependencies = [
+    "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "saxonche"]
+
+[tool.setuptools.package-data]
+kurento = ["py.typed"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["kurento"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "saxonche>=12.9.0",
+    "sphinx>=9.0.4",
+    "sphinx-intl>=2.3.2",
+    "sphinx-rtd-theme>=3.1.0",
+]

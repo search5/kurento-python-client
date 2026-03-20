@@ -1,0 +1,213 @@
+# Korean translations for kurento filters module.
+# Extracted from filters.kmd.json
+#
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. filters.FaceOverlayFilter
+msgid "FaceOverlayFilter interface. This type of :rom:cls:`Filter` detects faces in a video feed. The face is then overlaid with an image."
+msgstr ""
+
+#. filters.FaceOverlayFilter
+msgid "FaceOverlayFilter interface. This type of :rom:cls:`Filter` detects faces in a video feed. The face is then overlaid with an image."
+msgstr ""
+
+#. filters.FaceOverlayFilter.mediaPipeline
+msgid "pipeline to which this :rom:cls:`Filter` belons"
+msgstr ""
+
+#. filters.FaceOverlayFilter.unsetOverlayedImage
+msgid "Clear the image to be shown over each detected face. Stops overlaying the faces."
+msgstr ""
+
+#. filters.FaceOverlayFilter.setOverlayedImage
+msgid "Sets the image to use as overlay on the detected faces."
+msgstr ""
+
+#. filters.FaceOverlayFilter.setOverlayedImage.uri
+msgid "URI where the image is located"
+msgstr ""
+
+#. filters.FaceOverlayFilter.setOverlayedImage.offsetXPercent
+msgid ""
+"the offset applied to the image, from the X coordinate of the detected face upper right corner. A positive value indicates right displacement, while a negative value moves the overlaid image to the left. This offset is specified as a percentage of the face width.\n"
+"\n"
+"For example, to cover the detected face with the overlaid image, the parameter has to be ``0.0``. Values of ``1.0`` or ``-1.0`` indicate that the image upper right corner will be at the face´s X coord, +- the face´s width.\n"
+"\n"
+".. note::\n"
+"\n"
+"    The parameter name is misleading, the value is not a percent but a ratio"
+
+msgstr ""
+
+#. filters.FaceOverlayFilter.setOverlayedImage.offsetYPercent
+msgid ""
+"the offset applied to the image, from the Y coordinate of the detected face upper right corner. A positive value indicates up displacement, while a negative value moves the overlaid image down. This offset is specified as a percentage of the face width.\n"
+"\n"
+"For example, to cover the detected face with the overlaid image, the parameter has to be ``0.0``. Values of ``1.0`` or ``-1.0`` indicate that the image upper right corner will be at the face´s Y coord, +- the face´s width.\n"
+"\n"
+".. note::\n"
+"\n"
+"    The parameter name is misleading, the value is not a percent but a ratio"
+
+msgstr ""
+
+#. filters.FaceOverlayFilter.setOverlayedImage.widthPercent
+msgid ""
+"proportional width of the overlaid image, relative to the width of the detected face. A value of 1.0 implies that the overlaid image will have the same width as the detected face. Values greater than 1.0 are allowed, while negative values are forbidden.\n"
+"\n"
+".. note::\n"
+"\n"
+"    The parameter name is misleading, the value is not a percent but a ratio"
+
+msgstr ""
+
+#. filters.FaceOverlayFilter.setOverlayedImage.heightPercent
+msgid ""
+"proportional height of the overlaid image, relative to the height of the detected face. A value of 1.0 implies that the overlaid image will have the same height as the detected face. Values greater than 1.0 are allowed, while negative values are forbidden.\n"
+"\n"
+".. note::\n"
+"\n"
+"    The parameter name is misleading, the value is not a percent but a ratio"
+
+msgstr ""
+
+#. filters.GStreamerFilter
+msgid ""
+"A generic filter that allows injecting a single GStreamer element.\n"
+"<p>\n"
+"  The current implementation of GStreamerFilter only allows single elements to\n"
+"  be injected; one cannot indicate more than one at the same time; use several\n"
+"  GStreamerFilters if you need to inject more than one element into the\n"
+"  pipeline.\n"
+"</p>\n"
+"<p>\n"
+"  Note that usage of some popular GStreamer elements requires installation of\n"
+"  additional packages. For example, overlay elements such as\n"
+"  <em>timeoverlay</em> or <em>textoverlay</em> require installation of the\n"
+"  <strong>gstreamer1.0-x</strong> package, which will also install the\n"
+"  <em>Pango</em> rendering library.\n"
+"</p>"
+
+msgstr ""
+
+#. filters.GStreamerFilter
+msgid "Create a :rom:cls:`GStreamerFilter`."
+msgstr ""
+
+#. filters.GStreamerFilter.mediaPipeline
+msgid "the :rom:cls:`MediaPipeline` to which the filter belongs"
+msgstr ""
+
+#. filters.GStreamerFilter.command
+msgid "String used to instantiate the GStreamer element, as in gst-launch (https://gstreamer.freedesktop.org/documentation/tools/gst-launch.html)."
+msgstr ""
+
+#. filters.GStreamerFilter.filterType
+msgid "Sets the filter as Audio, Video, or Autodetect."
+msgstr ""
+
+#. filters.GStreamerFilter.command
+msgid "String used to instantiate the GStreamer element, as in gst-launch (https://gstreamer.freedesktop.org/documentation/tools/gst-launch.html)."
+msgstr ""
+
+#. filters.GStreamerFilter.setElementProperty
+msgid "Provide a value to one of the GStreamer element's properties."
+msgstr ""
+
+#. filters.GStreamerFilter.setElementProperty.propertyName
+msgid "Name of the property that needs to be modified in the GStreamer element."
+msgstr ""
+
+#. filters.GStreamerFilter.setElementProperty.propertyValue
+msgid "Value that must be assigned to the property."
+msgstr ""
+
+#. filters.ImageOverlayFilter
+msgid "ImageOverlayFilter interface. This type of :rom:cls:`Filter` draws an image in a configured position over a video feed."
+msgstr ""
+
+#. filters.ImageOverlayFilter
+msgid "ImageOverlayFilter interface. This type of :rom:cls:`Filter` draws an image in a configured position over a video feed."
+msgstr ""
+
+#. filters.ImageOverlayFilter.mediaPipeline
+msgid "pipeline to which this :rom:cls:`Filter` belongs"
+msgstr ""
+
+#. filters.ImageOverlayFilter.removeImage
+msgid "Remove the image with the given ID."
+msgstr ""
+
+#. filters.ImageOverlayFilter.removeImage.id
+msgid "Image ID to be removed"
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage
+msgid "Add an image to be used as overlay."
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage.id
+msgid "image ID"
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage.uri
+msgid "URI where the image is located"
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage.offsetXPercent
+msgid "Percentage relative to the image width to calculate the X coordinate of the position (left upper corner) [0..1]"
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage.offsetYPercent
+msgid "Percentage relative to the image height to calculate the Y coordinate of the position (left upper corner) [0..1]"
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage.widthPercent
+msgid "Proportional width of the overlaid image, relative to the width of the video [0..1]."
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage.heightPercent
+msgid "Proportional height of the overlaid image, relative to the height of the video [0..1]."
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage.keepAspectRatio
+msgid "Keep the aspect ratio of the original image."
+msgstr ""
+
+#. filters.ImageOverlayFilter.addImage.center
+msgid "If the image doesn't fit in the dimensions, the image will be center into the region defined by height and width."
+msgstr ""
+
+#. filters.OpenCVFilter
+msgid "Generic OpenCV Filter"
+msgstr ""
+
+#. filters.ZBarFilter
+msgid "This filter detects QR codes in a video feed. When a code is found, the filter raises a :rom:evnt:`CodeFound` event."
+msgstr ""
+
+#. filters.ZBarFilter
+msgid "Builder for the :rom:cls:`ZBarFilter`."
+msgstr ""
+
+#. filters.ZBarFilter.mediaPipeline
+msgid "the :rom:cls:`MediaPipeline` to which the filter belongs"
+msgstr ""
+
+#. filters.CodeFound
+msgid "Event raised by a :rom:cls:`ZBarFilter` when a code is found in the data being streamed."
+msgstr ""
+
+#. filters.CodeFound.codeType
+msgid "type of QR code found"
+msgstr ""
+
+#. filters.CodeFound.value
+msgid "value contained in the QR code"
+msgstr ""
+
